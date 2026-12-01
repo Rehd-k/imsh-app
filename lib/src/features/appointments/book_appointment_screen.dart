@@ -9,6 +9,7 @@ import '../../core/theme/imsh_accent_colors.dart';
 import '../../helper/date_formatter.dart';
 import '../../models/appointment_model.dart';
 import '../../providers/appointments_provider.dart';
+import '../../providers/home_provider.dart';
 import '../../services/appointment_service.dart';
 import '../../shared/widgets/adaptive_date_picker.dart';
 import '../../shared/widgets/imsh_app_bar.dart';
@@ -316,6 +317,11 @@ class _BookAppointmentScreenState extends ConsumerState<BookAppointmentScreen> {
 
       if (!mounted) return;
 
+      if (!isReschedule) {
+        ref.read(appointmentFilterProvider.notifier).state =
+            AppointmentFilterTab.pending;
+      }
+      invalidateHomeDashboard(ref);
       ref.read(bookingWizardProvider.notifier).reset();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

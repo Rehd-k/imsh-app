@@ -1,5 +1,9 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'appointment_json.dart';
+
+export 'appointment_json.dart';
+
 part 'appointment_model.freezed.dart';
 part 'appointment_model.g.dart';
 
@@ -116,7 +120,7 @@ abstract class AppointmentSummary with _$AppointmentSummary {
   }) = _AppointmentSummary;
 
   factory AppointmentSummary.fromJson(Map<String, dynamic> json) =>
-      _$AppointmentSummaryFromJson(json);
+      _$AppointmentSummaryFromJson(normalizeAppointmentSummaryJson(json));
 }
 
 extension AppointmentSummaryDisplay on AppointmentSummary {
@@ -173,7 +177,7 @@ abstract class AppointmentDetail with _$AppointmentDetail {
   }) = _AppointmentDetail;
 
   factory AppointmentDetail.fromJson(Map<String, dynamic> json) =>
-      _$AppointmentDetailFromJson(json);
+      _$AppointmentDetailFromJson(normalizeAppointmentDetailJson(json));
 }
 
 extension AppointmentDetailDisplay on AppointmentDetail {
@@ -222,8 +226,13 @@ abstract class ConsultationHistoryItem with _$ConsultationHistoryItem {
     required ConsultationResultStatus resultStatus,
   }) = _ConsultationHistoryItem;
 
-  factory ConsultationHistoryItem.fromJson(Map<String, dynamic> json) =>
-      _$ConsultationHistoryItemFromJson(json);
+  factory ConsultationHistoryItem.fromJson(Map<String, dynamic> json) {
+    final normalized = normalizeConsultationHistoryJson(json);
+    if (normalized == null) {
+      throw const FormatException('Invalid consultation history item');
+    }
+    return _$ConsultationHistoryItemFromJson(normalized);
+  }
 }
 
 extension ConsultationHistoryItemDisplay on ConsultationHistoryItem {
@@ -243,8 +252,51 @@ abstract class AppointmentsDashboardResponse
     @Default([]) List<ConsultationHistoryItem> consultationHistory,
   }) = _AppointmentsDashboardResponse;
 
-  factory AppointmentsDashboardResponse.fromJson(Map<String, dynamic> json) =>
-      _$AppointmentsDashboardResponseFromJson(json);
+  factory AppointmentsDashboardResponse.fromJson(Map<String, dynamic> json) {
+    AppointmentSummary? nextAppointment;
+    final nextRaw = json['nextAppointment'];
+    if (nextRaw != null) {
+      try {
+        final summary = AppointmentSummary.fromJson(asJsonMap(nextRaw));
+        if (summary.id.isNotEmpty) nextAppointment = summary;
+      } catch (_) {
+        nextAppointment = null;
+      }
+    }
+
+    final upcomingAppointments = <AppointmentSummary>[];
+    final upcomingRaw = json['upcomingAppointments'];
+    if (upcomingRaw is List) {
+      for (final item in upcomingRaw) {
+        try {
+          final summary = AppointmentSummary.fromJson(asJsonMap(item));
+          if (summary.id.isNotEmpty) upcomingAppointments.add(summary);
+        } catch (_) {
+          continue;
+        }
+      }
+    }
+
+    final consultationHistory = <ConsultationHistoryItem>[];
+    final historyRaw = json['consultationHistory'];
+    if (historyRaw is List) {
+      for (final item in historyRaw) {
+        final normalized = normalizeConsultationHistoryJson(item);
+        if (normalized == null) continue;
+        try {
+          consultationHistory.add(ConsultationHistoryItem.fromJson(normalized));
+        } catch (_) {
+          continue;
+        }
+      }
+    }
+
+    return AppointmentsDashboardResponse(
+      nextAppointment: nextAppointment,
+      upcomingAppointments: upcomingAppointments,
+      consultationHistory: consultationHistory,
+    );
+  }
 }
 
 @freezed
@@ -256,8 +308,26 @@ abstract class AppointmentListResponse with _$AppointmentListResponse {
     @Default(20) int limit,
   }) = _AppointmentListResponse;
 
-  factory AppointmentListResponse.fromJson(Map<String, dynamic> json) =>
-      _$AppointmentListResponseFromJson(json);
+  factory AppointmentListResponse.fromJson(Map<String, dynamic> json) {
+    final data = <AppointmentSummary>[];
+    final raw = json['data'];
+    if (raw is List) {
+      for (final item in raw) {
+        try {
+          final summary = AppointmentSummary.fromJson(asJsonMap(item));
+          if (summary.id.isNotEmpty) data.add(summary);
+        } catch (_) {
+          continue;
+        }
+      }
+    }
+    return AppointmentListResponse(
+      data: data,
+      total: (json['total'] as num?)?.toInt() ?? data.length,
+      page: (json['page'] as num?)?.toInt() ?? 1,
+      limit: (json['limit'] as num?)?.toInt() ?? 20,
+    );
+  }
 }
 
 @freezed

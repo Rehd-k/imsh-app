@@ -20,7 +20,7 @@ class AppointmentService {
         'forPatientId': ?forPatientId,
       },
     );
-    return AppointmentsDashboardResponse.fromJson(resp.data ?? {});
+    return AppointmentsDashboardResponse.fromJson(asJsonMap(resp.data));
   }
 
   Future<AppointmentListResponse> listAppointments({
@@ -38,7 +38,7 @@ class AppointmentService {
         'forPatientId': ?forPatientId,
       },
     );
-    return AppointmentListResponse.fromJson(resp.data ?? {});
+    return AppointmentListResponse.fromJson(asJsonMap(resp.data));
   }
 
   Future<AppointmentDetail> getAppointment(
@@ -49,7 +49,7 @@ class AppointmentService {
       '/patient/appointments/$id',
       queryParameters: {'forPatientId': ?forPatientId},
     );
-    return AppointmentDetail.fromJson(resp.data ?? {});
+    return AppointmentDetail.fromJson(asJsonMap(resp.data));
   }
 
   Future<AppointmentDetail> createAppointment(
@@ -64,7 +64,7 @@ class AppointmentService {
         if (request.reason != null) 'reason': request.reason,
       },
     );
-    return AppointmentDetail.fromJson(resp.data ?? {});
+    return AppointmentDetail.fromJson(asJsonMap(resp.data));
   }
 
   Future<AppointmentDetail> updateAppointment(
@@ -79,7 +79,7 @@ class AppointmentService {
         if (request.reason != null) 'reason': request.reason,
       },
     );
-    return AppointmentDetail.fromJson(resp.data ?? {});
+    return AppointmentDetail.fromJson(asJsonMap(resp.data));
   }
 
   Future<CancelAppointmentResponse> cancelAppointment(String id) async {

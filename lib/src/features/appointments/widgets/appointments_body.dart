@@ -234,7 +234,7 @@ class _AppointmentsMainColumn extends StatelessWidget {
               AppointmentFilterTab.upcoming =>
                 'No upcoming appointments scheduled.',
               AppointmentFilterTab.past => 'No past appointments on record.',
-              AppointmentFilterTab.pending => 'No pending appointments.',
+              AppointmentFilterTab.pending => 'No pending requests.',
             },
           ),
         if (filter == AppointmentFilterTab.upcoming) ...[
