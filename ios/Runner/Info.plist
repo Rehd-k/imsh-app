@@ -40,6 +40,10 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>itms-apps</string>
+		<string>mailto</string>
+		<string>tel</string>
+		<string>https</string>
+		<string>http</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>
@@ -66,5 +70,11 @@
 	<string>IMSH needs access to your microphone to record emergency voice notes.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>IMSH needs your location so the emergency department can send help to you.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>IMSH needs your location while you use the app so the emergency department can send help to you. Location is not used in the background.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>IMSH does not access your music library. This permission may appear because of a system file picker used for optional attachments.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

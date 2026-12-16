@@ -24,6 +24,8 @@ import '../../../shared/widgets/imsh_solid_icon.dart';
 import '../../../shared/widgets/imsh_surface_card.dart';
 import '../../../shared/widgets/logout_button.dart';
 import '../../onboarding/patient_onboarding_host.dart';
+import 'delete_account_tile.dart';
+import 'legal_links_tile.dart';
 import 'profile_avatar_section.dart';
 
 extension PatientProfileDisplay on Patient {
@@ -264,6 +266,20 @@ class _ProfileContent extends StatelessWidget {
                   'Download the latest IMSH Patient build from the hospital server.',
               onTap: () => ImshAndroidUpdateService.triggerCheckFromUi(),
             ),
+          const Gap(10),
+          const _ProfileSection(
+            title: 'Legal',
+            icon: Icons.gavel_outlined,
+            iconColor: ImshAccentColors.indigo,
+            children: [LegalLinksSection()],
+          ),
+          const Gap(10),
+          const _ProfileSection(
+            title: 'Account',
+            icon: Icons.manage_accounts_outlined,
+            iconColor: ImshAccentColors.pink,
+            children: [DeleteAccountTile()],
+          ),
           const Gap(10),
           const LogoutTextButton(),
         ],

@@ -10,8 +10,9 @@ import '../../../shared/widgets/imsh_surface_card.dart';
 class BillingSupportCard extends StatelessWidget {
   const BillingSupportCard({super.key});
 
-  static const _email = 'billing@ibomspecialist.com';
-  static const _phone = '0800-IBOM-BILL';
+  static const _email = 'ibomspecialisthospitaluyo@gmail.com';
+  static const _phoneDisplay = '(+234) 802-5001-790';
+  static const _phoneTel = '+2348025001790';
 
   Future<void> _launch(Uri uri) async {
     if (await canLaunchUrl(uri)) {
@@ -58,9 +59,9 @@ class BillingSupportCard extends StatelessWidget {
                   ),
                 ),
                 InkWell(
-                  onTap: () => _launch(Uri.parse('tel:$_phone')),
+                  onTap: () => _launch(Uri.parse('tel:$_phoneTel')),
                   child: Text(
-                    _phone,
+                    _phoneDisplay,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: cs.onSurfaceVariant,
                     ),

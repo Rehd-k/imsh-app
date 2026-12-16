@@ -14,6 +14,7 @@ import '../models/device_model.dart';
 import '../models/patient_model.dart';
 import '../services/device_service.dart';
 import '../services/fcm_push_service.dart';
+import '../services/notification_inbox_store.dart';
 import '../services/patient_auth_service.dart';
 import 'service_providers.dart';
 
@@ -222,6 +223,19 @@ class PatientAuthNotifier extends StateNotifier<PatientAuthState> {
     try {
       await _authService.logout();
     } finally {
+      await NotificationInboxStore.instance.clearAll();
+      DeviceBinding.clear();
+      state = const PatientAuthState();
+    }
+  }
+
+  /// Deletes the portal account, then clears local session state.
+  Future<void> deleteAccount() async {
+    await _fcmPushService.unregisterOnLogout();
+    try {
+      await _authService.deleteAccount();
+    } finally {
+      await NotificationInboxStore.instance.clearAll();
       DeviceBinding.clear();
       state = const PatientAuthState();
     }

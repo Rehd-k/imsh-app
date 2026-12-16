@@ -176,6 +176,19 @@ class FcmPushService {
       await initialize();
       await _requestPermission();
 
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+        // FCM cannot mint an iOS token until APNs has delivered a device token.
+        var apns = await _messaging.getAPNSToken();
+        if (apns == null || apns.isEmpty) {
+          await Future<void>.delayed(const Duration(seconds: 1));
+          apns = await _messaging.getAPNSToken();
+        }
+        if (apns == null || apns.isEmpty) {
+          debugPrint('FCM APNs token not ready yet; will retry on token refresh.');
+          return;
+        }
+      }
+
       final token = await _messaging.getToken();
       if (token == null || token.isEmpty) return;
 

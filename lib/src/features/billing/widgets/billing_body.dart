@@ -117,7 +117,6 @@ class _BillingBodyState extends ConsumerState<BillingBody> {
                           OutstandingBalanceCard(
                             totalOutstanding:
                                 dashboard.summary.totalOutstanding,
-                            onPayNow: () => _onPayNow(context),
                             onViewBreakdown: () => _onViewBreakdown(
                               context,
                               dashboard.unpaidInvoices,
@@ -203,16 +202,6 @@ class _BillingBodyState extends ConsumerState<BillingBody> {
         accent: ImshAccentColors.pink,
       ),
     ];
-  }
-
-  void _onPayNow(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Online payment is coming soon. Please visit the hospital billing desk or call 0800-IBOM-BILL.',
-        ),
-      ),
-    );
   }
 
   void _onViewBreakdown(

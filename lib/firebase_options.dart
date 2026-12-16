@@ -66,10 +66,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAfJKuvJX3ty5Ozq-Y-1opAPLUfvJCa9s4',
-    appId: '1:93126403915:ios:802b3d796ff05fe0696ace',
+    appId: '1:93126403915:ios:d7d06b0bfc6c6e3f696ace',
     messagingSenderId: '93126403915',
     projectId: 'pantri-91766',
     storageBucket: 'pantri-91766.firebasestorage.app',
-    iosBundleId: 'com.example.imsh',
+    iosBundleId: 'com.jointhevessel.imsh-patients',
   );
 }

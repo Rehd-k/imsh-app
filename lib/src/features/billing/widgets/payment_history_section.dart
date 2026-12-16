@@ -7,7 +7,6 @@ import '../../../core/theme/imsh_accent_colors.dart';
 import '../../../models/invoice_model.dart';
 import '../../../shared/widgets/imsh_ellipsis_chip.dart';
 import '../../../shared/widgets/imsh_empty_state.dart';
-import '../../../shared/widgets/imsh_filter_row.dart';
 import '../../../shared/widgets/imsh_surface_card.dart';
 import 'payment_history_row.dart';
 
@@ -37,21 +36,6 @@ class PaymentHistorySection extends StatelessWidget {
           title: 'Payment history',
           icon: Icons.history,
           iconColor: ImshAccentColors.indigo,
-        ),
-        const Gap(10),
-        ImshFilterRow(
-          overflowTooltip: 'Payment filters',
-          overflowItems: [
-            PopupMenuItem(
-              enabled: false,
-              child: Text(
-                'Filters coming soon',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ],
         ),
         const Gap(10),
         if (payments.isEmpty)

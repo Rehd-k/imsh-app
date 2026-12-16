@@ -11,12 +11,10 @@ class OutstandingBalanceCard extends StatelessWidget {
   const OutstandingBalanceCard({
     super.key,
     required this.totalOutstanding,
-    required this.onPayNow,
     required this.onViewBreakdown,
   });
 
   final String totalOutstanding;
-  final VoidCallback onPayNow;
   final VoidCallback onViewBreakdown;
 
   @override
@@ -71,22 +69,9 @@ class OutstandingBalanceCard extends StatelessWidget {
           ),
           if (hasBalance) ...[
             const Gap(10),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: onViewBreakdown,
-                    child: const Text('Breakdown'),
-                  ),
-                ),
-                const Gap(8),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: onPayNow,
-                    child: const Text('Pay now'),
-                  ),
-                ),
-              ],
+            FilledButton(
+              onPressed: onViewBreakdown,
+              child: const Text('View bill breakdown'),
             ),
           ],
         ],

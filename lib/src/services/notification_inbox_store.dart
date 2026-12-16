@@ -145,6 +145,11 @@ class NotificationInboxStore {
     await _write(items);
   }
 
+  /// Clears local notification history (logout / account deletion).
+  Future<void> clearAll() async {
+    await _write(const []);
+  }
+
   Future<List<InboxNotification>> _read() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_key);

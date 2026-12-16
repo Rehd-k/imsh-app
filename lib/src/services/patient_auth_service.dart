@@ -65,6 +65,8 @@ class PatientAuthService {
   static const activatePasswordPath = '/patient-auth/activate/password';
   static const forgotRequestPath = '/patient-auth/forgot-password/request';
   static const forgotResetPath = '/patient-auth/forgot-password/reset';
+  /// Deletes the patient's portal login (App Store account-deletion requirement).
+  static const deleteAccountPath = '/patient-auth/account';
 
   Future<DeviceBindingResult> lookupDevice() async {
     final deviceKey = await TokenStorage.getOrCreateDeviceKey();
@@ -233,6 +235,13 @@ class PatientAuthService {
     } finally {
       await TokenStorage.clearAll();
     }
+  }
+
+  /// Permanently deletes portal credentials for this patient.
+  /// Hospital medical records are retained by the facility; only app access is removed.
+  Future<void> deleteAccount() async {
+    await _dio.delete<void>(deleteAccountPath);
+    await TokenStorage.clearAll();
   }
 
   /// Clears JWT locally without calling logout (e.g. device revoked).

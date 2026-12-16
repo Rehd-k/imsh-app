@@ -3,14 +3,20 @@ import 'package:flutter/foundation.dart';
 import 'env.dart';
 
 /// Candidate API origins probed at startup; the fastest `/server-time` wins.
+///
+/// Release / store builds only probe HTTPS production. LAN HTTP hosts stay
+/// debug-only so App Store binaries never talk cleartext to private IPs.
 List<String> get kApiCandidateBaseUrls {
   final fromEnv = Env.apiBaseUrl.trim();
   final candidates = <String>[
-    if (fromEnv.isNotEmpty) fromEnv,
+    if (fromEnv.isNotEmpty && (kDebugMode || fromEnv.startsWith('https://')))
+      fromEnv,
     'https://api.imsh.ng',
-    'http://192.168.2.120:3000',
-    'http://192.168.1.180:3000',
-    'http://192.168.2.121:3000',
+    if (kDebugMode) ...[
+      'http://192.168.2.120:3000',
+      'http://192.168.1.180:3000',
+      'http://192.168.2.121:3000',
+    ],
   ];
   return candidates.toSet().toList();
 }

@@ -418,6 +418,20 @@ class _CreateEmergencyRequestScreenState
                     iconColor: ImshAccentColors.amber,
                   ),
                   const Gap(_kSectionGap),
+                  ImshSurfaceCard(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(
+                      'If life or health is at immediate risk, call local '
+                      'emergency services or go to the nearest emergency '
+                      'department. This request does not guarantee an ambulance '
+                      'or response time. IMSH emergency is open 24 hours.',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                  const Gap(_kSectionGap),
                   if (widget.guestMode) ...[
                     ImshSurfaceCard(
                       padding: const EdgeInsets.all(12),
@@ -1482,7 +1496,9 @@ class GuestEmergencySubmittedScreen extends StatelessWidget {
                   ),
                   const Gap(_kSectionGap),
                   Text(
-                    'Hospital staff have your location and will respond as soon as they can.',
+                    'Hospital staff have your location and will respond as soon as they can. '
+                    'This does not guarantee an ambulance or response time. If life is at '
+                    'immediate risk, call emergency services or go to the nearest ED.',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -1490,7 +1506,7 @@ class GuestEmergencySubmittedScreen extends StatelessWidget {
                   ),
                   const Gap(_kSectionGap),
                   Text(
-                    'Sign in with your patient ID to track updates on this request later.',
+                    'Sign in with your patient account to track updates on this request later.',
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                       color: colorScheme.onSurfaceVariant,
                     ),
