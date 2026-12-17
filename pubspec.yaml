@@ -79,7 +79,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/imsh.png
-    - assets/vessellogo.png
     - assets/login.mp4
 
 flutter_launcher_icons:
